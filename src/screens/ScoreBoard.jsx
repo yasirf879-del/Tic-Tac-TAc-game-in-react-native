@@ -10,7 +10,7 @@ export default function ScoreBoard({
   drawGames = 0,
 }) {
   const totalWins = playerXWins + playerOWins;
-  const totalLosses = Math.max(totalGames - totalWins - drawGames, 0);
+  const totalLosses = Math.max(totalWins);
   const xWinRate =
     totalGames > 0 ? Math.round((playerXWins / totalGames) * 100) : 0;
   const oWinRate =

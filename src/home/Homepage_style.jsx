@@ -87,29 +87,8 @@ const styles = StyleSheet.create({
   scoreloseText: {
     color: "#bd2e2e",
   },
-  gamesCount: {
-    width: "100%",
-    height: 50,
-    marginTop: 5,
-
-    flexDirection: "row",
-    justifyContent: "space-around",
-    alignItems: "center",
-  },
-  totalGame: {
-    width: "40%",
-    height: 50,
-    justifyContent: "center",
-    alignItems: "center",
-    elevation: 2,
-    borderRadius: 15,
-    borderWidth: 1,
-    backgroundColor: "#fff",
-    borderColor: "#E0E0E0",
-  },
-  totalGameText: {
-    color: "#1a1010",
-  },
+  
+  
 
   gameContainer: {
     width: "90%",
@@ -161,7 +140,7 @@ const styles = StyleSheet.create({
     height: 80,
     backgroundColor: "#fff",
     justifyContent: "space-around",
-    marginTop: 5,
+    marginTop: 40,
     flexDirection: "row",
     alignItems: "center",
     borderTopWidth: 1,
@@ -171,6 +150,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "bold",
     paddingBottom: 20,
+    
   },
   footerIcon: {
     alignItems: "center",

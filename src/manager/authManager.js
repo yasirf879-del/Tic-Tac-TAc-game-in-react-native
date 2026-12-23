@@ -20,6 +20,16 @@ async function registerUser(user, fullName) {
     createdAt: new Date(),
   });
 }
+async function getUserProfile(user) {
+  const userRef = doc(db, "users", user.uid);
+  const userSnapshot = await getDoc(userRef);
+
+  if (!userSnapshot.exists()) {
+    throw new Error("User profile not found.");
+  }
+
+  return userSnapshot.data();
+}
 
 async function createSocialUserIfNeeded(user) {
   const userRef = doc(db, "users", user.uid);
@@ -69,4 +79,8 @@ async function saveGameResult(user, winner, playerXName) {
   await updateDoc(userRef, statsUpdate);
 }
 
-export { registerUser, createSocialUserIfNeeded, saveGameResult };
+export { registerUser,
+          createSocialUserIfNeeded,
+           saveGameResult,
+            getUserProfile,
+           };

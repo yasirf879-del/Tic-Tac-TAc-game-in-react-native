@@ -16,36 +16,43 @@ import { Buttons, TextInputs } from "../components";
 import { auth } from "../../firebase.config";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { useGoogleLogin } from "../auth/socialAuth";
-
+import { useAuthLoading } from "../context/AuthLoadingContext";
 export default function Login() {
   const navigation = useNavigation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+  
   const google = useGoogleLogin();
-
+  const { startAuthLoading, stopAuthLoading } = useAuthLoading();
   const socialLoading = google.loading;
 
-  const handleLogin = () => {
-    if (email.trim() === "") {
-      Alert.alert("Error", "Email is required.");
-      return;
-    }
-    if (password.trim() === "") {
-      Alert.alert("Error", "Password is required.");
-      return;
-    }
+ const handleLogin = async () => {
+  if (email.trim() === "") {
+    Alert.alert("Error", "Email is required.");
+    return;
+  }
 
-    setIsLoading(true);
-    signInWithEmailAndPassword(auth, email, password)
-      .then(() => {
-        setIsLoading(false);
-      })
-      .catch((error) => {
-        setIsLoading(false);
-        Alert.alert("Error", error.message);
-      });
-  };
+  if (password.trim() === "") {
+    Alert.alert("Error", "Password is required.");
+    return;
+  }
+
+  try {
+    startAuthLoading("Signing in...");
+
+    await signInWithEmailAndPassword(
+      auth,
+      email.trim(),
+      password
+    );
+
+    Alert.alert("Success", "Login successful!");
+  } catch (error) {
+    Alert.alert("Login Error", error.message);
+  } finally {
+    stopAuthLoading();
+  }
+};
   return (
     <KeyboardAvoidingView
       style={styles.container}
@@ -113,21 +120,14 @@ export default function Login() {
         </TouchableOpacity>
 
         <Buttons
-          title={isLoading ? "" : "Login"}
-          onPress={handleLogin}
-          disabled={isLoading}
-          showIcon={false}
-          iconColor="#ffffff"
-          iconSize={20}
-          iconFamily="Ionicons"
-        />
-        {isLoading && (
-          <ActivityIndicator
-            size="large"
-            color="#070707"
-            style={{ position: "absolute", alignSelf: "center", marginTop: 48 }}
-          />
-        )}
+            title="Login"
+            onPress={handleLogin}
+            disabled={false}
+            showIcon={false}
+           iconColor="#ffffff"
+            iconSize={20}
+           iconFamily="Ionicons"
+         />
 
         <Text style={styles.textline}>──────── or continue with ────────</Text>
         <View

@@ -13,6 +13,7 @@ import Home from "../home/Homepage";
 import Dashboard from "../screens/Dashboard";
 import AIGame from "../screens/AIGame";
 import { auth } from "../../firebase.config";
+import { AuthLoadingProvider } from "../context/AuthLoadingContext";
 const Stack = createNativeStackNavigator();
 
 function AuthStack() {
@@ -68,8 +69,10 @@ export default function MainNavigator() {
   }
 
   return (
+  <AuthLoadingProvider>
     <NavigationContainer>
       {user ? <AppStack /> : <AuthStack />}
     </NavigationContainer>
-  );
+  </AuthLoadingProvider>
+);
 }

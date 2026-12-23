@@ -163,15 +163,7 @@ export default function Homepage() {
           <Text style={styles.scoreloseText}>losses: {playerXWins}</Text>
         </View>
       </View>
-      <View style={styles.gamesCount}>
-        <View style={styles.totalGame}>
-          <Text style={styles.totalGameText}>Total games : {totalGames}</Text>
-        </View>
-        <View style={styles.totalGame}>
-          <Text style={styles.totalGameText}>Draw games : {drawGames}</Text>
-        </View>
-      </View>
-
+      
       <View style={[styles.gameContainer, { height: boardHeight }]}>
         <View style={{ flexDirection: "row" }}>
           {renderBox(0)}

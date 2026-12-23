@@ -1,9 +1,16 @@
+
 import { useState } from "react";
 import { Alert } from "react-native";
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
-import { GoogleAuthProvider, signInWithCredential } from "firebase/auth";
+import {
+  GoogleAuthProvider,
+  signInWithCredential,
+} from "firebase/auth";
 import { auth } from "../../firebase.config";
 import { createSocialUserIfNeeded } from "../manager/authManager";
+GoogleSignin.configure({
+  webClientId: "419516806367-cf0bfdcdlih8d7crde7t6ug4ch04djkl.apps.googleusercontent.com",
+});
 export function useGoogleLogin() {
   const [loading, setLoading] = useState(false);
 
@@ -17,8 +24,6 @@ export function useGoogleLogin() {
 
       const response = await GoogleSignin.signIn();
 
-      // Current Google Sign-In versions return the ID token
-      // inside response.data.
       const idToken = response?.data?.idToken;
 
       if (!idToken) {
@@ -27,23 +32,26 @@ export function useGoogleLogin() {
 
       const credential = GoogleAuthProvider.credential(idToken);
 
-      await signInWithCredential(auth, credential);
+      // Authenticate with Firebase only once.
       const result = await signInWithCredential(auth, credential);
 
+      // Create or retrieve the application user profile.
       await createSocialUserIfNeeded(result.user);
 
       Alert.alert("Success", "You are now logged in!");
     } catch (error) {
-      Alert.alert("Google Sign-in Error:", error);
-
+      // Handle cancellation without displaying an error.
       if (error?.code === "SIGN_IN_CANCELLED") {
         return;
       }
 
+      // Alert requires a string, not an error object.
       Alert.alert(
         "Google Sign-in Error",
-        error?.message || "Something went wrong.",
+        error?.message || "Something went wrong."
       );
+
+      console.error("Google Sign-in Error:", error);
     } finally {
       setLoading(false);
     }
